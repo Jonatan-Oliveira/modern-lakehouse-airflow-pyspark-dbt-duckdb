@@ -1,0 +1,8 @@
+apache-airflow-providers-apache-spark==4.1.5
+pyspark==3.5.0
+dbt-core==1.8.0
+dbt-duckdb==1.8.0
+pandas
+duckdb
+simple-salesforce
+requests

@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: silver_vendas
+    description: "Tabela da camada Silver contendo o unificado unificado do faturamento. Consolida dados do Salesforce (CRM) e arquivos CSV locais."
+    columns:
+      - name: id_venda
+        description: "ID transacional único da venda."
+        tests:
+          - not_null
+          - unique
+      - name: data_venda
+        description: "Data em que a transação foi efetivada."
+      - name: cliente
+        description: "Nome ou razão social do cliente comprador."
+      - name: produto
+        description: "Nome comercial do item vendido."
+      - name: vendedor
+        description: "Nome do consultor/vendedor responsável."
+      - name: valor
+        description: "Preço unitário do produto."
+      - name: quantidade
+        description: "Volume de itens comercializados na linha."
+        tests:
+          - not_null
+      - name: valor_total
+        description: "Valor bruto total (Valor * Quantidade)."
+        tests:
+          - not_null
+      - name: origem
+        description: "Sistema de origem do dado (CRM ou CSV_LOCAL)."
+      - name: _processed_at
+        description: "Timestamp de auditoria do processamento dbt."
+
+  - name: fato_vendas_performance
+    description: "Visão consolidada de performance comercial agregada por SKU (Produto). Ideal para Dashboards de Gerenciamento."
+    columns:
+      - name: produto
+        description: "Chave primária da visão: Nome do Produto."
+        tests:
+          - not_null
+      - name: total_vendas
+        description: "Contagem total de pedidos distintos realizados."
+      - name: total_itens_vendidos
+        description: "Soma volumétrica de itens entregues."
+      - name: receita_total
+        description: "Faturamento bruto acumulado por produto."
+        tests:
+          - not_null
+      - name: ticket_medio
+        description: "Valor médio por venda para o produto em questão."
+      - name: _processed_at
+        description: "Timestamp da última atualização da regra de negócio."

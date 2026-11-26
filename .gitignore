@@ -1,0 +1,61 @@
+# ==========================================
+# 🛑 BLINDAGEM DE SEGURANÇA - NUNCA REMOVER
+# ==========================================
+
+# 1. Pasta do Agente e Credenciais (CRÍTICO)
+.agent/
+.agent/**
+*.agent*
+auth.env
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.id_rsa
+credentials/
+secrets/
+
+# 2. Dados e Bancos Locais (Data Lakehouse)
+data/
+data/**
+dbt_project/data/
+dbt_project/data/**
+*.duckdb
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+*.csv
+*.xlsx
+*.parquet.gzip
+
+# 3. Logs e Sessões
+logs/
+logs/**
+*.log
+teams_session/
+browser_profile/
+
+# 4. Compilação dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# 5. Python & Ambientes Virtuais
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# 6. IDEs e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

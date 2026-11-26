@@ -1,0 +1,15 @@
+# profiles.yml
+# Configuração ELITE - RESOLUÇÃO FINAL ABSOLUTA
+# Focando na raiz do projeto dbt para que os caminhos relativos funcionem via SYMLINK.
+
+moderno_datalakehouse:
+  outputs:
+    motherduck: # O ÚNICO TARGET QUE VOCÊ VAI PRECISAR AGORA! 🚀☁️
+      type: duckdb
+      path: 'md:moderno_lakehouse_dbt?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvbmF0YW4ub3AuMTk5MEBnbWFpbC5jb20iLCJtZFJlZ2lvbiI6ImF3cy11cy1lYXN0LTEiLCJzZXNzaW9uIjoiam9uYXRhbi5vcC4xOTkwLmdtYWlsLmNvbSIsInBhdCI6Im1FMDlpRTRtaktNUHY5TlROZFBHdFQyWkczNnkzcWx6Y3J2U0Y5VTd3bTAiLCJ1c2VySWQiOiIxYWI3ZTc3Ni1kMzNhLTQyYzMtYmRlMS1lMjZjZGM3MDgwMTAiLCJpc3MiOiJtZF9wYXQiLCJyZWFkT25seSI6ZmFsc2UsInRva2VuVHlwZSI6InJlYWRfd3JpdGUiLCJpYXQiOjE3NzQ0NTU4OTl9.1fK1n_YkZ6yBeDlXQRAShWvzM82VFVMaP1aaSLmRw4U'
+      schema: main
+      extensions:
+        - httpfs
+        - parquet
+
+  target: motherduck

@@ -1,0 +1,17 @@
+## Comando para iniciar o DBT no navegador executar no powershell
+cd "C:\Users\Windows 11\Documents\moderno_datalakehouse\dbt_project\target"
+python -m http.server 8081
+
+
+
+
+## Copie e cole este comando no seu PowerShell (ele vai te levar para o lugar certo e já dar o down): ✨🏙️⚖️
+
+
+cd "C:\Users\Windows 11\Documents\moderno_datalakehouse\docker"
+docker-compose down
+
+🚀 Depois que o down terminar, basta rodar o up :powershell
+docker-compose up -d
+
+Assim que o Docker subir de novo, o seu Airflow estará "espelhando" o caminho do Windows e tudo funcionará como mágica! 🥈🥇🏆✨🎉_ |
