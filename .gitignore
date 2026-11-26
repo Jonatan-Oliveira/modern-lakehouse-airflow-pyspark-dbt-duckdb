@@ -37,6 +37,9 @@ dbt_project/data/**
 logs/
 logs/**
 *.log
+docker/postgres_data/
+docker/postgres_data/**
+postgres_data/
 teams_session/
 browser_profile/
 
